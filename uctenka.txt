@@ -1,0 +1,5 @@
+--- Účtenka ---
+2 x pizza = 500 Kč
+2 x kebab = 300 Kč
+1 x rizek = 180 Kč
+Celkem: 980 Kč
