@@ -1,3 +1,7 @@
+import sqlite3
+
+
+
 menu = {
     "pizza": 250,
     "kebab": 150,
@@ -21,7 +25,23 @@ def nacti_pocet():
         except ValueError:
             print("toto není číslo, zkus znovu.")
 
+def uloz_do_databaze(kosik):
+    spojeni = sqlite3.connect("restaurace.db")
+    kurzor = spojeni.cursor()
+    kurzor.execute("""
+    CREATE TABLE IF NOT EXISTS objednavky (
+        id INTEGER PRIMARY KEY,
+        jidlo TEXT,
+        pocet INTEGER,
+        cena INTEGER
+    )
+    """)    
 
+    for jidlo, pocet, cena in kosik:
+        kurzor.execute("INSERT INTO objednavky (jidlo, pocet, cena) VALUES (?, ?, ?)", (jidlo, pocet, cena))
+    spojeni.commit()
+    print("Objednavka ulozena do databaze")
+    spojeni.close()
 
 
 
@@ -70,3 +90,6 @@ with open("uctenka.txt", "w", encoding="utf-8") as soubor:
 
     
     soubor.write(f"Celkem: {celkem} Kč\n")
+
+
+uloz_do_databaze(kosik)
