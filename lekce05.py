@@ -44,6 +44,14 @@ def uloz_do_databaze(kosik):
     spojeni.close()
 
 
+def vypis_trzby():
+    spojeni = sqlite3.connect("restaurace.db")
+    kurzor = spojeni.cursor()
+    kurzor.execute("SELECT SUM(pocet * cena) FROM objednavky")
+    trzby = kurzor.fetchone()[0]
+    print(f"Celkove trzby ze vsech objednavek: {trzby} Kc")
+    spojeni.close()
+
 
 print("Naše menu:")
 for jidlo, cena in menu.items():
