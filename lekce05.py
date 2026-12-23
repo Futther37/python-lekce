@@ -101,3 +101,4 @@ with open("uctenka.txt", "w", encoding="utf-8") as soubor:
 
 
 uloz_do_databaze(kosik)
+vypis_trzby()
